@@ -1,16 +1,29 @@
-import { useState } from 'react'
-import UserContext from './context/UserContext';
+import './App.css'
 import Counter from './components/Counter'
-import NestedChild from './components/NestedChild'
-function App() {
-  return(
-  <>
-      <Counter/>
-      <NestedChild/>
-      <UserContext/>
-  </>
-  )
+
+import UserContext from './context/UserContext';
+import UserContextProvider from './context/UserContextProvider';
+import { useContext } from 'react';
+
+function AppContent() {
+  const { user } = useContext(UserContext);
+
+  return (
+    <>
+      <Counter />
+
+      <h1>{user.username}</h1>
+      <h2>{user.age}</h2>
+    </>
+  );
 }
 
+function App() {
+  return (
+    <UserContextProvider>
+      <AppContent />
+    </UserContextProvider>
+  );
+}
 
-export default App
+export default App;
